@@ -45,7 +45,18 @@ npm start
 | Japanese I/O | name, furigana, address, message round-trip |
 | Submit boundary | tool path does not final-submit |
 | Normal UI | form works without WebMCP |
+| Reusable toolkit | modelContext harness, Japanese normalization, draft-only/double-submit/fallback assertions |
 | Static server | sample allowlist only; rejects `.git` / parent paths; survives malformed URLs |
+
+## Verify your own site
+
+Connect site-specific form operations through an adapter and run the same Node.js safety-boundary checks:
+
+```bash
+npm run verify:site -- examples/site-verification-adapter.mjs
+```
+
+The helpers and types are exported from `webmcp-jp/testing`. This is a `node-automated` adapter check; it does not prove native browser support or production delivery. See [the Japanese testing toolkit guide](docs/10-testing-toolkit-guide.md).
 
 ## License
 

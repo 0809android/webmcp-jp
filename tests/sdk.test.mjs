@@ -25,7 +25,10 @@ test("SDK: package exports と型定義が公開される", () => {
   assert.equal(pkg.exports["."].import, "./src/index.js");
   assert.equal(pkg.exports["."].types, "./src/index.d.ts");
   assert.equal(pkg.exports["./autoload"].import, "./src/autoload.js");
-  assert.deepEqual(pkg.files.sort(), ["LICENSE", "README.md", "src"].sort());
+  assert.equal(pkg.exports["./testing"].import, "./src/testing.js");
+  assert.equal(pkg.exports["./testing"].types, "./src/testing.d.ts");
+  assert.equal(pkg.bin["webmcp-verify-site"], "./scripts/verify-site.mjs");
+  assert.deepEqual(pkg.files.sort(), ["LICENSE", "README.md", "scripts/verify-site.mjs", "src"].sort());
 });
 
 test("SDK: document.modelContext 互換APIへ日本語下書きToolを登録し、解除できる", async () => {

@@ -22,6 +22,7 @@ GitHub Organization: [webmcp-jp](https://github.com/webmcp-jp)
 - 通常のフォームUIを残し、WebMCPがなくても利用できる
 - Tool実行だけでは最終送信しない（人が画面で確認して送信）
 - Tool登録・日本語入出力・送信前確認・通常UIの自動テストを再実行できる
+- 自分のサイトをadapterで接続し、同じ安全境界を共通テストで再検証できる
 - 実行環境付きの検証結果を `results/` に残せる
 - 共通SDKを1 import、または通常フォームに `<script>` 1行で組み込める
 
@@ -68,6 +69,17 @@ import { registerContactFormTool } from "webmcp-jp";
 
 React / Vue / vanilla JS の最小例は `examples/react-sdk/`、`examples/vue-sdk/`、`examples/vanilla-sdk/` にあります。APIと安全境界は [SDK組み込みガイド](docs/09-sdk-guide.md) を確認してください。
 
+## 自分のサイトを検証する
+
+`webmcp-jp/testing` は、仮想modelContext、日本語正規化、下書き専用・二重送信防止・未対応時の通常UIを検証するassert群を公開します。サイト固有のフォームを薄いadapterへ接続して実行します。
+
+```bash
+npm run verify:site -- examples/site-verification-adapter.mjs
+# PASS 5/5 checks (node-automated)
+```
+
+これはNode.js上でadapterが公開した安全境界を確認するもので、nativeブラウザ実装や本番外部送信を証明しません。adapter仕様、外部プロジェクトでのimport、結果の解釈は [共通検証基盤ガイド](docs/10-testing-toolkit-guide.md) を参照してください。
+
 1. 氏名・フリガナ・郵便番号・住所・問い合わせ内容・同意を入力する
 2. WebMCP対応環境では `draft_contact_form` が登録される
 3. Toolやコンソールから下書きを反映しても、**送信は人がボタンを押すまで行われない**
@@ -99,6 +111,7 @@ npm run lint
 | 送信前確認 | Toolだけでは `submitted` にならない／二重送信防止 |
 | 通常UI | HTML構造と、WebMCP APIなしでの検証・送信ゲート |
 | SDK | exports/types、登録・日本語下書き・未対応フォールバック・送信済み拒否・各例 |
+| 共通検証基盤 | 仮想modelContext、日本語正規化、下書き境界、二重送信防止、外部サイトadapter |
 | 静的サーバ | allowlist（サンプルとSDKのみ）、`.git` / 親パス拒否、malformed URL で process 継続 |
 
 ## ディレクトリ
@@ -107,10 +120,12 @@ npm run lint
 examples/contact-form/   日本語問い合わせフォームのサンプル
 examples/*-sdk/          1行・vanilla・React・Vueの最小例
 src/                     npm SDK本体・型定義・autoload
+src/testing.*             外部サイト向け共通検証ヘルパー・型
 tests/                   再現可能な自動テスト
 results/                 環境情報付きの検証結果
 docs/                    技術基準と利用手順
 scripts/serve.mjs        依存ゼロのローカルサーバ
+scripts/verify-site.mjs  外部サイトadapter検証CLI
 ```
 
 ## 文書
@@ -124,6 +139,7 @@ scripts/serve.mjs        依存ゼロのローカルサーバ
 - [一次資料](docs/research/source-register.md)
 - [検証の書き方](docs/verification.md)
 - [SDK組み込みガイド](docs/09-sdk-guide.md)
+- [共通検証基盤ガイド](docs/10-testing-toolkit-guide.md)
 
 ## ライセンス
 

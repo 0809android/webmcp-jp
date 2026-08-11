@@ -33,6 +33,10 @@
 
 未確認を fail にしないでください。
 
+## 外部サイト共通検証
+
+`npm run verify:site -- <adapter.mjs>` の実装種別は `node-automated` です。Tool登録、下書き専用、日本語往復、二重送信防止、未対応時の通常UIをadapter経由で確認します。これはnativeブラウザ実装や本番外部送信の確認ではありません。adapter作成と結果の解釈は [共通検証基盤ガイド](10-testing-toolkit-guide.md) を参照してください。
+
 ## ファイル名
 
 ```
