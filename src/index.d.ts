@@ -45,3 +45,18 @@ export function registerContactFormTool(options: RegisterContactFormToolOptions)
   execute: ((input?: Record<string, unknown>) => Promise<DraftResult>) | null;
   unregister(): void;
 }>;
+
+export type JapaneseFieldName = "furigana" | "postalCode" | "consent";
+export const JAPANESE_FIELD_SCHEMAS: Readonly<Record<JapaneseFieldName, Readonly<Record<string, unknown>>>>;
+export function normalizeFurigana(value: unknown): string;
+export function normalizePostalCode(value: unknown): string;
+export function normalizeConsent(value: unknown): boolean;
+export function validateFurigana(value: unknown, options?: { required?: boolean }): string[];
+export function validatePostalCode(value: unknown, options?: { required?: boolean }): string[];
+export function validateConsent(value: unknown, options?: { required?: boolean }): string[];
+export function createJapaneseFieldTemplate(fields?: JapaneseFieldName[]): Readonly<{
+  fields: readonly JapaneseFieldName[];
+  schema: Readonly<Record<string, unknown>>;
+  normalize(input?: Record<string, unknown>): Record<string, string | boolean>;
+  validate(input?: Record<string, unknown>, options?: { required?: JapaneseFieldName[] }): string[];
+}>;

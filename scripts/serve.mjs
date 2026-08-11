@@ -17,6 +17,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, "..");
 const publicRoot = path.resolve(repoRoot, "examples", "contact-form");
 const oneLineRoot = path.resolve(repoRoot, "examples", "one-line-sdk");
+const examplesRoot = path.resolve(repoRoot, "examples");
 const sdkRoot = path.resolve(repoRoot, "src");
 const port = Number(process.env.PORT || 4173);
 const host = process.env.HOST || "127.0.0.1";
@@ -140,7 +141,16 @@ export function handleRequest(req, res, publicBase = publicRoot) {
     decoded === "/examples/one-line-sdk" ||
     decoded === "/examples/one-line-sdk/" ||
     decoded.startsWith("/examples/one-line-sdk/");
-  const selectedRoot = isSdkRequest ? sdkRoot : isOneLineRequest ? oneLineRoot : publicBase;
+  const isUseCaseRequest = ["appointment", "estimate", "search-filter"].some(
+    (name) => decoded === `/examples/${name}` || decoded.startsWith(`/examples/${name}/`),
+  ) || decoded === "/examples/sample-ui.js";
+  const selectedRoot = isSdkRequest
+    ? sdkRoot
+    : isOneLineRequest
+      ? oneLineRoot
+      : isUseCaseRequest
+        ? examplesRoot
+        : publicBase;
   const selectedPath = isSdkRequest
     ? decoded === "/sdk" || decoded === "/sdk/"
       ? "/index.js"
@@ -153,7 +163,11 @@ export function handleRequest(req, res, publicBase = publicRoot) {
       ? decoded === "/examples/one-line-sdk" || decoded === "/examples/one-line-sdk/"
         ? "/index.html"
         : decoded.slice("/examples/one-line-sdk".length)
-    : decoded;
+      : isUseCaseRequest
+        ? decoded === "/examples/sample-ui.js"
+          ? "/sample-ui.js"
+          : decoded.replace(/^\/examples\//, "/").replace(/\/$/, "/index.html")
+        : decoded;
   let filePath = resolvePublicFile(selectedRoot, selectedPath);
   if (!filePath) {
     res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });

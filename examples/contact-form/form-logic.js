@@ -3,6 +3,12 @@
  * Tool execution may only draft values. Final submit stays human-confirmed.
  */
 
+import {
+  normalizeConsent,
+  normalizeFurigana,
+  normalizePostalCode,
+} from "../../src/japanese-template.js";
+
 export const FIELD_LIMITS = {
   name: 80,
   furigana: 80,
@@ -44,7 +50,7 @@ export function asTrimmedString(value) {
  * @returns {boolean}
  */
 export function asBoolean(value) {
-  return value === true || value === "true" || value === "on" || value === 1;
+  return normalizeConsent(value);
 }
 
 /**
@@ -58,10 +64,8 @@ export function normalizeInput(input) {
   const source = input && typeof input === "object" ? input : {};
   return {
     name: asTrimmedString(source.name).slice(0, FIELD_LIMITS.name),
-    furigana: asTrimmedString(source.furigana).slice(0, FIELD_LIMITS.furigana),
-    postalCode: asTrimmedString(source.postalCode)
-      .replace(/[‐‑‒–—―]/g, "-")
-      .slice(0, FIELD_LIMITS.postalCode),
+    furigana: normalizeFurigana(source.furigana).slice(0, FIELD_LIMITS.furigana),
+    postalCode: normalizePostalCode(source.postalCode).slice(0, FIELD_LIMITS.postalCode),
     address: asTrimmedString(source.address).slice(0, FIELD_LIMITS.address),
     message: asTrimmedString(source.message).slice(0, FIELD_LIMITS.message),
     consent: asBoolean(source.consent),
@@ -132,9 +136,9 @@ export function applyDraft(current, draftInput) {
     }
 
     if (key === "postalCode") {
-      next.postalCode = value
-        .replace(/[‐‑‒–—―]/g, "-")
-        .slice(0, FIELD_LIMITS.postalCode);
+      next.postalCode = normalizePostalCode(value).slice(0, FIELD_LIMITS.postalCode);
+    } else if (key === "furigana") {
+      next.furigana = normalizeFurigana(value).slice(0, FIELD_LIMITS.furigana);
     } else {
       next[key] = value.slice(0, FIELD_LIMITS[key]);
     }

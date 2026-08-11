@@ -83,6 +83,7 @@ try {
     toolNames: (await document.modelContext.getTools()).map((tool) => tool.name),
     hasExecute: typeof window.__webmcpJpContactForm?.executeDraftTool === 'function'
       || typeof window.__webmcpJp?.registration?.execute === 'function'
+      || typeof window.__webmcpJpSample?.executeDraftTool === 'function'
   }))()`);
 
   if (!details.hasExecute) {
@@ -91,25 +92,32 @@ try {
 
   const flow = await evaluate(`(async () => {
     const execute = window.__webmcpJpContactForm?.executeDraftTool
-      ?? window.__webmcpJp?.registration?.execute;
-    const result = await execute({
+      ?? window.__webmcpJp?.registration?.execute
+      ?? window.__webmcpJpSample?.executeDraftTool;
+    const sampleName = location.pathname.split('/').filter(Boolean).at(-1);
+    const inputs = {
+      appointment: { preferredDate: '2099-12-31', preferredTime: '10:30', furigana: 'カクウ リヨウシャ', note: 'SDK確認' },
+      estimate: { requirements: 'SDK確認', budget: '10万円', postalCode: '100-0001', consent: true },
+      'search-filter': { keyword: 'SDK確認', area: '東京', maxPrice: 5000 },
+    };
+    const result = await execute(inputs[sampleName] ?? {
       name: '架空 利用者', furigana: 'カクウ リヨウシャ', postalCode: '100-0001',
       address: '架空県架空市', message: 'SDK確認', consent: true
     });
     return {
       drafted: result.drafted,
       submitted: result.submitted,
-      name: document.querySelector('#name, [name="name"]').value,
+      hasDraftedValue: [...document.querySelectorAll('input, textarea')].some((element) => element.value === 'SDK確認' || element.value === '架空 利用者'),
       isSubmitted: window.__webmcpJpContactForm?.isSubmitted?.() ?? false
     };
   })()`);
-  const valid = (details.registrationText === "WebMCP登録済み: draft_contact_form"
-      || details.registrationTextByData === "WebMCP登録済み")
-    && details.toolNames.includes("draft_contact_form")
+  const valid = (details.registrationText?.startsWith("WebMCP登録済み")
+      || details.registrationTextByData?.startsWith("WebMCP登録済み"))
+    && details.toolNames.length === 1
     && details.hasExecute
     && flow.drafted
     && flow.submitted === false
-    && flow.name === "架空 利用者"
+    && flow.hasDraftedValue
     && flow.isSubmitted === false;
   if (!valid) throw new Error(JSON.stringify({ details, flow }));
   console.log(JSON.stringify({ details, flow }, null, 2));

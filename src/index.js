@@ -7,6 +7,17 @@ export const CONTACT_FORM_FIELDS = Object.freeze([
   "consent",
 ]);
 
+export {
+  JAPANESE_FIELD_SCHEMAS,
+  createJapaneseFieldTemplate,
+  normalizeConsent,
+  normalizeFurigana,
+  normalizePostalCode,
+  validateConsent,
+  validateFurigana,
+  validatePostalCode,
+} from "./japanese-template.js";
+
 export const CONTACT_FORM_TOOL = Object.freeze({
   name: "draft_contact_form",
   title: "問い合わせ下書き",

@@ -113,7 +113,7 @@ test("静的サーバ: サンプル本体は 200", async () => {
   });
 });
 
-test("静的サーバ: SDK と1行サンプルだけを追加公開する", async () => {
+test("静的サーバ: SDK・1行サンプル・ユースケース例だけを追加公開する", async () => {
   await withServer(async (server) => {
     const sdk = await request(server, "/sdk/index.js");
     assert.equal(sdk.status, 200);
@@ -122,6 +122,15 @@ test("静的サーバ: SDK と1行サンプルだけを追加公開する", asyn
     const sample = await request(server, "/examples/one-line-sdk/");
     assert.equal(sample.status, 200);
     assert.match(sample.body, /\/sdk\/autoload\.js/);
+
+    for (const name of ["appointment", "estimate", "search-filter"]) {
+      const useCase = await request(server, `/examples/${name}/`);
+      assert.equal(useCase.status, 200);
+      assert.match(useCase.body, /通常UI/);
+      const logic = await request(server, `/examples/${name}/logic.js`);
+      assert.equal(logic.status, 200);
+      assert.match(logic.body, /registerSampleTool/);
+    }
 
     const srcEscape = await request(server, "/sdk/%2e%2e/package.json");
     assert.equal(srcEscape.status, 404);

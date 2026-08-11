@@ -1,0 +1,5 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>予約・日程選択 — webmcp-jp</title><link rel="stylesheet" href="../contact-form/styles.css"></head>
+<body><header class="site-header"><p class="eyebrow">webmcp-jp sample</p><h1>予約・日程選択</h1><p class="lede">WebMCP Tool は候補日時を通常UIへ下書きするだけです。予約確定は人が画面で確認して実行します。</p><p class="registration" data-registration>WebMCP対応を確認中…</p></header>
+<main class="layout"><section class="panel"><h2>通常UI</h2><form><label>候補日<input name="preferredDate" type="date" required></label><label>候補時刻<input name="preferredTime" type="time" required></label><label>フリガナ<input name="furigana" maxlength="80" required></label><label>希望・補足<textarea name="note" maxlength="500"></textarea></label><button type="submit">内容を確認して予約を確定</button><p class="status" data-status aria-live="polite"></p></form></section><aside class="panel"><h2>下書き状態</h2><p>Tool名: <code>draft_appointment</code></p><pre class="preview" data-preview>{}</pre></aside></main>
+<script type="module" src="./app.js"></script></body></html>

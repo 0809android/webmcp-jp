@@ -1,0 +1,5 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>検索・絞り込み — webmcp-jp</title><link rel="stylesheet" href="../contact-form/styles.css"></head>
+<body><header class="site-header"><p class="eyebrow">webmcp-jp sample</p><h1>検索・絞り込み</h1><p class="lede">WebMCP Tool は一覧の検索条件を通常UIへ下書きするだけです。検索の実行は人が画面で確認して行います。</p><p class="registration" data-registration>WebMCP対応を確認中…</p></header>
+<main class="layout"><section class="panel"><h2>通常UI</h2><form><label>キーワード<input name="keyword" maxlength="100" placeholder="会議室"></label><label>地域<input name="area" maxlength="100" placeholder="東京"></label><label>上限料金<input name="maxPrice" type="number" min="0" step="500"></label><button type="submit">条件を確認して検索を実行</button><p class="status" data-status aria-live="polite"></p></form></section><aside class="panel"><h2>下書き状態</h2><p>Tool名: <code>draft_search_filters</code></p><pre class="preview" data-preview>{}</pre></aside></main>
+<script type="module" src="./app.js"></script></body></html>

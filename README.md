@@ -19,6 +19,8 @@ GitHub Organization: [webmcp-jp](https://github.com/webmcp-jp)
 ## できること
 
 - `document.modelContext` で日本語問い合わせフォームの **下書きTool** を登録する
+- 予約・見積もり・検索条件でも **下書き専用Tool** と通常UIを比較できる
+- フリガナ・郵便番号・同意の日本語フォーム共通テンプレートを再利用できる
 - 通常のフォームUIを残し、WebMCPがなくても利用できる
 - Tool実行だけでは最終送信しない（人が画面で確認して送信）
 - Tool登録・日本語入出力・送信前確認・通常UIの自動テストを再実行できる
@@ -69,6 +71,19 @@ import { registerContactFormTool } from "webmcp-jp";
 
 React / Vue / vanilla JS の最小例は `examples/react-sdk/`、`examples/vue-sdk/`、`examples/vanilla-sdk/` にあります。APIと安全境界は [SDK組み込みガイド](docs/09-sdk-guide.md) を確認してください。
 
+## ユースケース別サンプル
+
+`npm start` 後、次のページで用途ごとの最小構成を確認できます。すべて Tool は通常UIへの下書きだけを行い、予約確定・見積もり送信・検索実行は人が画面で確認します。
+
+| 用途 | URL | Tool |
+|---|---|---|
+| 問い合わせ | `/examples/contact-form/` | `draft_contact_form` |
+| 予約・日程選択 | `/examples/appointment/` | `draft_appointment` |
+| 見積もり依頼 | `/examples/estimate/` | `draft_estimate_request` |
+| 検索・絞り込み | `/examples/search-filter/` | `draft_search_filters` |
+
+フリガナ・郵便番号・同意チェックは [日本語フォーム共通テンプレート](docs/11-japanese-form-template.md) に切り出し、問い合わせと新規例で同じ正規化を使います。
+
 ## 自分のサイトを検証する
 
 `webmcp-jp/testing` は、仮想modelContext、日本語正規化、下書き専用・二重送信防止・未対応時の通常UIを検証するassert群を公開します。サイト固有のフォームを薄いadapterへ接続して実行します。
@@ -118,8 +133,12 @@ npm run lint
 
 ```
 examples/contact-form/   日本語問い合わせフォームのサンプル
+examples/appointment/    予約・日程選択の下書きサンプル
+examples/estimate/       見積もり依頼の下書きサンプル
+examples/search-filter/  検索・絞り込みの下書きサンプル
 examples/*-sdk/          1行・vanilla・React・Vueの最小例
 src/                     npm SDK本体・型定義・autoload
+src/japanese-template.js 日本語フォーム共通テンプレート
 src/testing.*             外部サイト向け共通検証ヘルパー・型
 tests/                   再現可能な自動テスト
 results/                 環境情報付きの検証結果
@@ -140,6 +159,7 @@ scripts/verify-site.mjs  外部サイトadapter検証CLI
 - [検証の書き方](docs/verification.md)
 - [SDK組み込みガイド](docs/09-sdk-guide.md)
 - [共通検証基盤ガイド](docs/10-testing-toolkit-guide.md)
+- [日本語フォーム共通テンプレート](docs/11-japanese-form-template.md)
 
 ## ライセンス
 
