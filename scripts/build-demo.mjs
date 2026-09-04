@@ -105,9 +105,9 @@ function landingPage() {
         </ul>
       </section>
       <section class="panel">
-        <h2>注意</h2>
-        <p>これは非公式OSSの静的デモです。送信はローカル模擬で、外部へは送りません。</p>
-        <p><a href="https://github.com/webmcp-jp/webmcp-jp">ソースリポジトリ</a></p>
+        <h2>公開見本</h2>
+        <p>日本語フォームの見本は <a href="https://webmcp.jp/samples">webmcp.jp/samples</a> にまとめています。このページは SDK ソース確認用です。</p>
+        <p>送信はローカル模擬で、外部へは送りません。<a href="https://github.com/webmcp-jp/webmcp-jp">ソースリポジトリ</a></p>
       </section>
     </main>
   </body>

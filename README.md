@@ -55,7 +55,16 @@ npm start
 ブラウザで `http://127.0.0.1:4173/`（または `http://127.0.0.1:4173/examples/contact-form/`）を開きます。
 ローカルサーバは問い合わせサンプル、1行サンプル、SDKソースだけを配信し、リポジトリ root や `.git` は公開しません。
 
-公開デモは GitHub Pages の [webmcp-jp.github.io/webmcp-jp](https://webmcp-jp.github.io/webmcp-jp/) です（`main` への push 後に静的ビルドを配信）。ローカルでは `npm run build:demo` で同じツリーを `demo-site/` に出力できます。
+公開している日本語フォームの見本は [webmcp.jp/samples](https://webmcp.jp/samples) にまとめています。問い合わせ・予約・見積もり・検索の下書き例は次です。
+
+| 用途 | 公開ページ |
+|---|---|
+| 問い合わせ | [webmcp.jp/samples/contact-form](https://webmcp.jp/samples/contact-form) |
+| 予約 | [webmcp.jp/samples/appointment](https://webmcp.jp/samples/appointment) |
+| 見積もり | [webmcp.jp/samples/estimate](https://webmcp.jp/samples/estimate) |
+| 検索条件 | [webmcp.jp/samples/search-filter](https://webmcp.jp/samples/search-filter) |
+
+このリポジトリの GitHub Pages は SDK のソース確認用です。ローカルでは `npm start` または `npm run build:demo` で同じツリーを確認できます。
 
 ## 1行で試す
 
@@ -76,7 +85,7 @@ React / Vue / vanilla JS の最小例は `examples/react-sdk/`、`examples/vue-s
 
 ## ユースケース別サンプル
 
-`npm start` 後、次のページで用途ごとの最小構成を確認できます。すべて Tool は通常UIへの下書きだけを行い、予約確定・見積もり送信・検索実行は人が画面で確認します。
+公開見本は [webmcp.jp/samples](https://webmcp.jp/samples) です。このリポジトリでは `npm start` 後に同じ最小構成を確認できます。すべて Tool は通常UIへの下書きだけを行い、予約確定・見積もり送信・検索実行は人が画面で確認します。
 
 | 用途 | URL | Tool |
 |---|---|---|
