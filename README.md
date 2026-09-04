@@ -64,7 +64,7 @@ npm start
 | 見積もり | [webmcp.jp/samples/estimate](https://webmcp.jp/samples/estimate) |
 | 検索条件 | [webmcp.jp/samples/search-filter](https://webmcp.jp/samples/search-filter) |
 
-このリポジトリの GitHub Pages は SDK のソース確認用です。ローカルでは `npm start` または `npm run build:demo` で同じツリーを確認できます。
+ソースは GitHub のこのリポジトリを見てください。手元で動かす場合は `npm start` です。
 
 ## 1行で試す
 

@@ -32,7 +32,7 @@ Open `http://127.0.0.1:4173/` or `http://127.0.0.1:4173/examples/contact-form/`.
 
 The local server serves the contact-form sample, one-line sample, other use-case pages, and `/sdk/`. It does not expose the repository root or `.git`.
 
-Public Japanese form samples live on [webmcp.jp/samples](https://webmcp.jp/samples). This repository keeps the SDK, tests, and source samples. GitHub Pages remains a source preview; `npm run build:demo` writes the same tree to `demo-site/`.
+Public Japanese form samples live on [webmcp.jp/samples](https://webmcp.jp/samples). This repository is the SDK, tests, and source. Read the files on GitHub, or run `npm start` locally.
 
 ## What this package does
 
