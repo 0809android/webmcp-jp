@@ -60,3 +60,7 @@ export function createJapaneseFieldTemplate(fields?: JapaneseFieldName[]): Reado
   normalize(input?: Record<string, unknown>): Record<string, string | boolean>;
   validate(input?: Record<string, unknown>, options?: { required?: JapaneseFieldName[] }): string[];
 }>;
+
+
+export type { DraftToolDefinition, DraftToolResult, RegisterDraftToolOptions } from "./draft-tool.d.ts";
+export { registerDraftTool } from "./draft-tool.js";

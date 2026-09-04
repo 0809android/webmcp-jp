@@ -29,7 +29,7 @@ npm start
 
 1. 変更の目的と、通常UI / WebMCP のどちらに影響するかを書く
 2. `npm test` と `npm run lint` を通す
-3. 挙動を変えた場合は `results/` に検証メモを追加する（個人情報・Cookie・token は書かない）
+3. 挙動を変えた場合は `results/` に検証メモを追加する（個人情報・Cookie・token は書かない）。対象 commit は `git rev-parse HEAD` とし、未コミット差分がある状態の SHA は使わない
 4. 仕様主張には一次資料URLと確認日を付ける
 
 ## 外部プロジェクトへの投稿

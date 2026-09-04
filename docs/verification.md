@@ -44,3 +44,7 @@ results/YYYY-MM-DD-<short-topic>.md
 ```
 
 例: `results/2026-08-10-local-node-tests.md`
+
+## commit の記録
+
+対象 commit は `git rev-parse HEAD` のフルSHAを書いてください。作業ツリーに未コミット差分があるときは、その差分を先にコミットするか、結果ファイルに「未コミット差分あり」と明記して再実行してください。push 後に SHA が変わる作業コピーのまま `pass` を確定しないでください。

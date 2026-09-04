@@ -55,9 +55,11 @@ npm start
 ブラウザで `http://127.0.0.1:4173/`（または `http://127.0.0.1:4173/examples/contact-form/`）を開きます。
 ローカルサーバは問い合わせサンプル、1行サンプル、SDKソースだけを配信し、リポジトリ root や `.git` は公開しません。
 
+公開デモは GitHub Pages の [webmcp-jp.github.io/webmcp-jp](https://webmcp-jp.github.io/webmcp-jp/) です（`main` への push 後に静的ビルドを配信）。ローカルでは `npm run build:demo` で同じツリーを `demo-site/` に出力できます。
+
 ## 1行で試す
 
-通常のHTMLフォームに `data-webmcp-contact` を付け、次の1行を追加します。このリポジトリのローカルサーバでは `/sdk/` がパッケージソースを配信します。
+通常のHTMLフォームに `data-webmcp-contact` を付け、次の1行を追加します。このリポジトリのローカルサーバでは `/sdk/` がパッケージソースを配信します。ページ内の対象フォームはすべて登録し、後から差し込まれたフォームも再登録します。
 
 ```html
 <script type="module" src="/sdk/autoload.js"></script>
@@ -67,6 +69,7 @@ npm start
 
 ```js
 import { registerContactFormTool } from "webmcp-jp";
+import { registerDraftTool } from "webmcp-jp/draft-tool";
 ```
 
 React / Vue / vanilla JS の最小例は `examples/react-sdk/`、`examples/vue-sdk/`、`examples/vanilla-sdk/` にあります。APIと安全境界は [SDK組み込みガイド](docs/09-sdk-guide.md) を確認してください。

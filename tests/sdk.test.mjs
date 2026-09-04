@@ -27,7 +27,10 @@ test("SDK: package exports と型定義が公開される", () => {
   assert.equal(pkg.exports["./autoload"].import, "./src/autoload.js");
   assert.equal(pkg.exports["./testing"].import, "./src/testing.js");
   assert.equal(pkg.exports["./testing"].types, "./src/testing.d.ts");
+  assert.equal(pkg.exports["./draft-tool"].import, "./src/draft-tool.js");
+  assert.equal(pkg.exports["./draft-tool"].types, "./src/draft-tool.d.ts");
   assert.equal(pkg.bin["webmcp-verify-site"], "./scripts/verify-site.mjs");
+  assert.equal(pkg.scripts.lint, "node scripts/lint.mjs");
   assert.deepEqual(pkg.files.sort(), ["LICENSE", "README.md", "scripts/verify-site.mjs", "src"].sort());
 });
 
@@ -107,6 +110,16 @@ test("SDK: autoload は通常UI submit 後の再下書きを拒否する構造�
   assert.match(autoload, /WebMCP登録失敗。通常UIを利用できます。/);
 });
 
+test("SDK: autoload は複数フォームと後から追加されたフォームを登録する", () => {
+  const autoload = fs.readFileSync(path.join(root, "src/autoload.js"), "utf8");
+  assert.match(autoload, /querySelectorAll\("form\[data-webmcp-contact\]"\)/);
+  assert.match(autoload, /data-webmcp-name/);
+  assert.match(autoload, /allocateToolName/);
+  assert.match(autoload, /MutationObserver/);
+  assert.match(autoload, /unregisterForm/);
+  assert.doesNotMatch(autoload, /querySelector\("form\[data-webmcp-contact\]"\)/);
+});
+
 test("SDK: React / Vue / vanilla の最小例が安全境界を明記する", () => {
   for (const relative of [
     "examples/vanilla-sdk/app.js",
@@ -118,4 +131,48 @@ test("SDK: React / Vue / vanilla の最小例が安全境界を明記する", ()
     assert.match(source, /human|人が|通常UI/i);
     assert.doesNotMatch(source, /navigator\.modelContext/);
   }
+});
+
+test("SDK: 郵便番号正規化は日本語テンプレートと同一実装を使う", async () => {
+  const { registerContactFormTool } = await import(sdkUrl);
+  const modelContext = createFakeModelContext();
+  let values = { postalCode: "" };
+  const registration = await registerContactFormTool({
+    modelContext,
+    read: () => values,
+    write: (next) => {
+      values = next;
+    },
+  });
+  const result = await registration.execute({ postalCode: "１００ー０００１" });
+  assert.equal(values.postalCode, "100-0001");
+  assert.equal(result.preview.postalCode, "100-0001");
+});
+
+test("SDK: registerDraftTool は公開APIとして再利用できる", async () => {
+  const { registerDraftTool } = await import(sdkUrl);
+  const modelContext = createFakeModelContext();
+  let values = { keyword: "" };
+  const registration = await registerDraftTool({
+    modelContext,
+    read: () => values,
+    write: (next) => {
+      values = next;
+    },
+    definition: {
+      name: "draft_custom",
+      title: "カスタム下書き",
+      description: "通常UIへ下書きする。最終送信は行わない。",
+      fields: ["keyword"],
+      note: "最終送信は人が通常UIで確認します。",
+      normalize(input = {}) {
+        return { keyword: typeof input.keyword === "string" ? input.keyword.trim() : "" };
+      },
+    },
+  });
+  assert.equal(registration.status, "registered");
+  const result = await registration.execute({ keyword: "会議室" });
+  assert.equal(values.keyword, "会議室");
+  assert.equal(result.drafted, true);
+  assert.equal(result.submitted, false);
 });

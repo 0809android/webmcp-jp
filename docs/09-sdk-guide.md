@@ -1,6 +1,6 @@
 # WebMCP問い合わせ下書きSDK 組み込みガイド
 
-最終確認: 2026-08-11
+最終確認: 2026-09-04
 
 このSDKは提案中の `document.modelContext` Imperative APIへ `draft_contact_form` を登録します。npm registryには未公開です。現時点ではリポジトリをローカルパッケージとして利用してください。
 
@@ -13,6 +13,8 @@
 ```
 
 `/sdk/autoload.js` は同一ディレクトリの `index.js` を読み込みます。autoloadは `name`、`furigana`、`postalCode`、`address`、`message`、`consent` という `name` 属性のフォーム部品を読み書きします。ページ内に通常の送信ボタンと送信処理を必ず残してください。`examples/one-line-sdk/index.html` がビルドツールなしの最小例です。
+
+ページ内の `form[data-webmcp-contact]` はすべて登録します。2件目以降は Tool 名が衝突しないよう `draft_contact_form_2` のように連番を付けます。明示する場合は `data-webmcp-name`、または `id` を付けてください。登録状態の表示はフォーム内、直前の要素、または `data-webmcp-for="<form id>"` で紐づけます。後から差し込まれたフォームも `MutationObserver` で登録し、DOMから外れたフォームは解除します。
 
 `/sdk/autoload.js` はこのリポジトリの開発サーバ用URLです。本番で使う場合は、npmパッケージ内の `src/` を同一originから配信するか、bundlerで `webmcp-jp/autoload` をブラウザ向けに出力してください。外部CDN配信はこのリポジトリでは提供しません。
 
@@ -66,11 +68,25 @@ const registration = await registerContactFormTool({
 - 標準メタデータは `readOnlyHint: false`、`untrustedContentHint: true` です
 - `navigator.modelContext` は使いません
 
+## 汎用下書きTool
+
+問い合わせ以外のフォームは `registerDraftTool` を使います。予約・見積もり・検索のサンプルと同じ安全境界です。
+
+```js
+import { registerDraftTool } from "webmcp-jp/draft-tool";
+```
+
+`webmcp-jp` 本体からも再エクスポートします。`definition.normalize` で入力を正規化し、最終送信callbackは受け取りません。確定後の再下書き拒否は `isFinalized()` で行います。
+
 ## パッケージ構成
 
 - `webmcp-jp`: `src/index.js` と `src/index.d.ts`
 - `webmcp-jp/autoload`: `src/autoload.js`
+- `webmcp-jp/draft-tool`: `src/draft-tool.js` と `src/draft-tool.d.ts`
+- `webmcp-jp/testing`: 共通検証ヘルパー
 - Apache-2.0
 - Node.js 22.13.0以上（テスト・パッケージ検証）
 
-`npm pack --dry-run` で公開対象が `src/`、`README.md`、`LICENSE` に限定されることを確認できます。npm registryへのpublishはこの作業に含めません。
+郵便番号・フリガナ・同意の正規化は `japanese-template.js` に集約しています。問い合わせSDKも同じ関数を使います。
+
+`npm pack --dry-run` で公開対象が `src/`、`README.md`、`LICENSE`、`scripts/verify-site.mjs` に限定されることを確認できます。npm registryへのpublishはこの作業に含めません。

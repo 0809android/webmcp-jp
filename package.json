@@ -19,6 +19,10 @@
     "./testing": {
       "types": "./src/testing.d.ts",
       "import": "./src/testing.js"
+    },
+    "./draft-tool": {
+      "types": "./src/draft-tool.d.ts",
+      "import": "./src/draft-tool.js"
     }
   },
   "files": [
@@ -35,8 +39,9 @@
     "demo": "node scripts/serve.mjs",
     "verify:site": "node scripts/verify-site.mjs",
     "test": "node --test tests/*.test.mjs",
-    "lint": "node --check src/index.js && node --check src/autoload.js && node --check src/testing.js && node --check src/draft-tool.js && node --check src/japanese-template.js && node --check examples/contact-form/form-logic.js && node --check examples/contact-form/app.js && node --check examples/sample-ui.js && node --check examples/appointment/logic.js && node --check examples/appointment/app.js && node --check examples/estimate/logic.js && node --check examples/estimate/app.js && node --check examples/search-filter/logic.js && node --check examples/search-filter/app.js && node --check examples/vanilla-sdk/app.js && node --check examples/site-verification-adapter.mjs && node --check scripts/serve.mjs && node --check scripts/verify-sdk-chrome.mjs && node --check scripts/verify-site.mjs && node --check tests/form-logic.test.mjs && node --check tests/tool-registration.test.mjs && node --check tests/submit-boundary.test.mjs && node --check tests/normal-ui.test.mjs && node --check tests/serve-security.test.mjs && node --check tests/sdk.test.mjs && node --check tests/testing.test.mjs && node --check tests/japanese-template.test.mjs && node --check tests/use-case-samples.test.mjs",
-    "check": "npm run lint && npm test"
+    "lint": "node scripts/lint.mjs",
+    "check": "npm run lint && npm test",
+    "build:demo": "node scripts/build-demo.mjs"
   },
   "keywords": [
     "webmcp",

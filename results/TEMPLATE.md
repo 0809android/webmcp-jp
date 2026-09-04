@@ -9,7 +9,7 @@
 - ブラウザ / バージョン:
 - flag / Origin Trial:
 - 実装種別: native | unsupported-fallback | node-automated
-- 対象 commit:
+- 対象 commit:  (`git rev-parse HEAD`。未コミット差分がある場合は先にコミットするか明記する)
 - 判定: pass | fail | blocked
 
 ## 手順

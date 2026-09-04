@@ -1,3 +1,12 @@
+import { registerDraftTool } from "./draft-tool.js";
+import {
+  normalizeConsent,
+  normalizeFurigana,
+  normalizePostalCode,
+} from "./japanese-template.js";
+
+export { registerDraftTool };
+
 export const CONTACT_FORM_FIELDS = Object.freeze([
   "name",
   "furigana",
@@ -46,14 +55,12 @@ export const CONTACT_FORM_TOOL = Object.freeze({
 });
 
 function normalizeValue(key, value) {
-  if (key === "consent") return value === true || value === "true" || value === "on" || value === 1;
+  if (key === "consent") return normalizeConsent(value);
+  if (key === "furigana") return normalizeFurigana(value);
+  if (key === "postalCode") return normalizePostalCode(value);
   if (typeof value !== "string") return "";
-  const limits = { name: 80, furigana: 80, postalCode: 8, address: 200, message: 2000 };
-  const normalized = value.normalize("NFC").trim();
-  return (key === "postalCode" ? normalized.replace(/[‐‑‒–—―]/g, "-") : normalized).slice(
-    0,
-    limits[key],
-  );
+  const limits = { name: 80, address: 200, message: 2000 };
+  return value.normalize("NFC").trim().slice(0, limits[key]);
 }
 
 /**
@@ -146,5 +153,6 @@ if (typeof globalThis === "object") {
     CONTACT_FORM_INPUT_SCHEMA: CONTACT_FORM_TOOL.inputSchema,
     CONTACT_FORM_TOOL,
     registerContactFormTool,
+    registerDraftTool,
   });
 }
